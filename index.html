@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Streakline — Calm, frictionless habit tracking for professionals" />
+    <meta name="theme-color" content="#fafaf9" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Streakline</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      /* Prevent FOUC: hide content until Inter loads */
+      body { opacity: 0; }
+      body.fonts-loaded { opacity: 1; transition: opacity 0.15s ease; }
+    </style>
+  </head>
+  <body class="bg-calm-50 text-gray-800 antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      // Show content once fonts are loaded
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => document.body.classList.add('fonts-loaded'));
+      } else {
+        window.addEventListener('load', () => document.body.classList.add('fonts-loaded'));
+      }
+    </script>
+  </body>
+</html>

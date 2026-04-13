@@ -1,0 +1,175 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-200: #ddd6fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #7C3AED;
+  --color-brand-600: #6d28d9;
+  --color-brand-700: #5b21b6;
+  --color-brand-800: #4c1d95;
+  --color-brand-900: #3b0764;
+  --color-calm-50: #fafaf9;
+  --color-calm-100: #f5f5f4;
+  --color-calm-200: #e7e5e4;
+  --color-calm-300: #d6d3d1;
+  --color-calm-400: #a8a29e;
+  --color-calm-500: #78716c;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f8f8f8;
+  --color-surface-tertiary: #f1f0ee;
+  --color-text-primary: #1a1a1a;
+  --color-text-secondary: #57534e;
+  --color-text-tertiary: #a8a29e;
+  --color-border: #e7e5e4;
+  --color-border-hover: #d6d3d1;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Dark mode variables */
+:root.dark {
+  --color-surface: #1a1a1a;
+  --color-surface-secondary: #242424;
+  --color-surface-tertiary: #2e2e2e;
+  --color-text-primary: #f5f5f4;
+  --color-text-secondary: #a8a29e;
+  --color-text-tertiary: #78716c;
+  --color-border: #333333;
+  --color-border-hover: #444444;
+  --color-calm-50: #1a1a1a;
+  --color-calm-100: #242424;
+  --color-calm-200: #333333;
+  --color-calm-300: #444444;
+  --color-calm-400: #78716c;
+  --color-calm-500: #a8a29e;
+  color-scheme: dark;
+}
+
+/* Base styles */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Focus visible for keyboard navigation */
+*:focus-visible {
+  outline: 2px solid var(--color-brand-400);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Smooth transitions for theme switching */
+.theme-transition,
+.theme-transition *,
+.theme-transition *::before,
+.theme-transition *::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.2s ease, box-shadow 0.3s ease !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-calm-300);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-calm-400);
+}
+
+/* Card hover lift animation */
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-card-in {
+  animation: card-in 0.3s ease-out both;
+}
+
+/* Staggered card animations */
+.animate-card-in:nth-child(1) { animation-delay: 0ms; }
+.animate-card-in:nth-child(2) { animation-delay: 40ms; }
+.animate-card-in:nth-child(3) { animation-delay: 80ms; }
+.animate-card-in:nth-child(4) { animation-delay: 120ms; }
+.animate-card-in:nth-child(5) { animation-delay: 160ms; }
+.animate-card-in:nth-child(6) { animation-delay: 200ms; }
+.animate-card-in:nth-child(7) { animation-delay: 240ms; }
+.animate-card-in:nth-child(8) { animation-delay: 280ms; }
+
+/* Checkmark animation */
+@keyframes check-pop {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.animate-check-pop {
+  animation: check-pop 0.25s ease-out both;
+}
+
+/* Subtle pulse for CTA */
+@keyframes subtle-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.85; }
+}
+
+.animate-subtle-pulse {
+  animation: subtle-pulse 2s ease-in-out infinite;
+}
+
+/* Progress bar fill animation */
+@keyframes progress-fill {
+  from { width: 0%; }
+}
+
+.animate-progress-fill {
+  animation: progress-fill 0.6s ease-out both;
+}
+
+/* Tooltip fade-in */
+@keyframes tooltip-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 4px));
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, calc(-100% - 8px));
+  }
+}
+
+.animate-tooltip {
+  animation: tooltip-in 0.15s ease-out both;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
